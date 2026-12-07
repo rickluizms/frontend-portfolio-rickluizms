@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 declare module "react" {
+    // eslint-disable-next-line @typescript-eslint/no-namespace -- React JSX custom-element augmentation.
     namespace JSX {
         interface IntrinsicElements {
             "n8n-demo": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement> & { workflow?: string, frame?: string }, HTMLElement>;
@@ -12,7 +13,7 @@ declare module "react" {
 }
 
 export interface N8nWorkflowViewerProps {
-    workflowObject?: Record<string, any>;
+    workflowObject?: Record<string, unknown>;
     workflowUrl?: string;
     className?: string;
     height?: string | number;
@@ -30,7 +31,6 @@ export function N8nWorkflowViewer({
     );
 
     useEffect(() => {
-        // @ts-ignore
         import("@n8n_io/n8n-demo-component").then(() => {
             setIsMounted(true);
         }).catch(console.error);

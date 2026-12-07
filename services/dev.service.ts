@@ -2,7 +2,6 @@ import { api } from '../lib/api';
 import type {
     DailySummary,
     LanguageStats,
-    ProjectStats,
     OverallStats,
     DateRangeParams,
     HealthStatus,

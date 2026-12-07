@@ -259,7 +259,12 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
   const program = gl.createProgram();
-  if (!vertex || !fragment || !program) return null;
+  if (!vertex || !fragment || !program) {
+    if (vertex) gl.deleteShader(vertex);
+    if (fragment) gl.deleteShader(fragment);
+    if (program) gl.deleteProgram(program);
+    return null;
+  }
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
   gl.bindAttribLocation(program, 0, 'aPosition');
@@ -345,7 +350,11 @@ const Silk = ({
 
     const fieldProgram = link(gl, FIELD);
     const compositeProgram = link(gl, COMPOSITE);
-    if (!fieldProgram || !compositeProgram) return undefined;
+    if (!fieldProgram || !compositeProgram) {
+      if (fieldProgram) gl.deleteProgram(fieldProgram.program);
+      if (compositeProgram) gl.deleteProgram(compositeProgram.program);
+      return undefined;
+    }
 
     const buffer = gl.createBuffer();
     const vao = gl.createVertexArray();

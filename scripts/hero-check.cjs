@@ -25,6 +25,7 @@ const fs = require('node:fs');
   assert.equal(await page.evaluate(() => window.draws), draws);
   await page.screenshot({ path: 'docs/validation/hero-light.png' });
   await page.getByRole('button', { name: 'Alternar tema' }).click();
+  await page.waitForTimeout(200);
   await page.screenshot({ path: 'docs/validation/hero-dark.png' });
   await page.reload();
   assert(await page.locator('html').evaluate(el => el.classList.contains('dark')));

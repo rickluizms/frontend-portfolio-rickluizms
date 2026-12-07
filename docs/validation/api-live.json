@@ -1,0 +1,9 @@
+{
+  "https://www.rickluizms.site": {
+    "error": "fetch failed"
+  },
+  "https://portfolio-v2-check.vercel.app": {
+    "error": "fetch failed"
+  },
+  "statsError": "fetch failed"
+}

@@ -1,33 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+
+import { Reveal } from "@/components/ui/reveal";
 import { experiences } from "@/lib/mock-data";
 
 export function Experience() {
-    const sectionRef = useRef<HTMLElement>(null);
 
-    useEffect(() => {
-        const section = sectionRef.current;
-        if (!section) return;
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    section.classList.add("scroll-revealed");
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-        );
-
-        observer.observe(section);
-        return () => observer.disconnect();
-    }, []);
 
     return (
         <section
-            ref={sectionRef}
-            className="scroll-reveal mx-auto max-w-7xl px-6 mb-24 min-h-screen flex flex-col justify-center"
+            className="mx-auto max-w-7xl px-6 mb-24 min-h-screen flex flex-col justify-center"
             id="experiencias"
         >
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
@@ -40,7 +23,7 @@ export function Experience() {
 
                 <div className="space-y-12 md:pl-10">
                     {experiences.map((exp, i) => (
-                        <div key={i} className="relative group">
+                        <Reveal key={i} className="relative group">
                             {/* Timeline dot */}
                             <div className="absolute -left-10 top-1.5 hidden md:flex h-3 w-3 items-center justify-center">
                                 <div className="h-2 w-2 rounded-full bg-primary/40 transition-colors duration-300 group-hover:bg-primary" />
@@ -51,12 +34,12 @@ export function Experience() {
                                     <h3 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
                                         {exp.role}
                                     </h3>
-                                    <span className="text-sm text-muted-foreground/60">
+                                    <span className="text-sm text-muted-foreground">
                                         {exp.period}
                                     </span>
                                 </div>
 
-                                <p className="text-sm font-medium text-primary/70">
+                                <p className="text-sm font-medium text-primary">
                                     {exp.company}
                                 </p>
 
@@ -68,14 +51,14 @@ export function Experience() {
                                     {exp.techs.map((tech) => (
                                         <span
                                             key={tech}
-                                            className="text-xs text-muted-foreground/50"
+                                            className="text-xs text-muted-foreground"
                                         >
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
                             </div>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
             </div>

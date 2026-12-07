@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { devInsightsService } from "@/services/dev.service";
 import type {
     DailySummary,
@@ -8,6 +8,7 @@ import type {
     OverallStats,
 } from "@/types/api";
 
+import { Reveal } from "@/components/ui/reveal";
 import { StatsSkeleton } from "./stats-skeleton";
 import { Highlights } from "./highlights";
 import { LanguageChart } from "./language-chart";
@@ -16,7 +17,7 @@ import { LanguageBarChart } from "./language-bar-chart";
 import GitHubContributions from "./github-contributions";
 
 export function Stats() {
-    const sectionRef = useRef<HTMLElement>(null);
+
 
     const [summaries, setSummaries] = useState<DailySummary[]>([]);
     const [languages, setLanguages] = useState<LanguageStats[]>([]);
@@ -58,25 +59,6 @@ export function Stats() {
         fetchData();
     }, [fetchData]);
 
-    // ── Scroll reveal ─────────────────────────────────────
-    useEffect(() => {
-        const section = sectionRef.current;
-        if (!section || loading) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    section.classList.add("scroll-revealed");
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-        );
-
-        observer.observe(section);
-        return () => observer.disconnect();
-    }, [loading]);
-
     if (loading) return <StatsSkeleton />;
 
     if (error) {
@@ -99,9 +81,8 @@ export function Stats() {
     }
 
     return (
-        <section
-            ref={sectionRef}
-            className="mx-auto max-w-7xl px-6 mb-16 pt-16 opacity-0 transition-all duration-700 ease-out translate-y-8 [&.scroll-revealed]:opacity-100 [&.scroll-revealed]:translate-y-0"
+        <Reveal as="section"
+            className="mx-auto max-w-7xl px-6 mb-16 pt-16 bg-background"
             id="estatisticas"
         >
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
@@ -116,6 +97,6 @@ export function Stats() {
                 <DailyActivityChart summaries={summaries} />
                 <GitHubContributions />
             </div>
-        </section>
+        </Reveal>
     );
 }

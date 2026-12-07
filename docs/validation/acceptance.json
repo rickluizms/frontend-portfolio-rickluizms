@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "api": [
+    {
+      "path": "/stats",
+      "success": false
+    },
+    {
+      "path": "/languages/stats",
+      "success": false
+    },
+    {
+      "path": "/summaries",
+      "success": false
+    },
+    {
+      "path": "/stats",
+      "success": true
+    },
+    {
+      "path": "/languages/stats",
+      "success": true
+    },
+    {
+      "path": "/summaries",
+      "success": true
+    }
+  ],
+  "pageErrors": [],
+  "checks": [
+    "stats error and retry to success",
+    "four keyboard anchors both directions",
+    "passive focus preservation",
+    "direct fragment",
+    "n8n element, Escape and restored focus",
+    "project route, robots and sitemap"
+  ]
+}

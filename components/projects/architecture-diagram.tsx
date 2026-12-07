@@ -65,7 +65,6 @@ const OUTPUTS: NodeDef[] = [
     { id: "analytics", label: "AI/ML", desc: "Predições", icon: BrainCircuit, color: "var(--chart-3)" },
 ];
 
-const ALL_NODES = [SOURCE, AIRFLOW, ...ETL_STAGES, ...OUTPUTS];
 
 const EDGES: EdgeDef[] = [
     // Source → ETL

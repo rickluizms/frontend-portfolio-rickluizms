@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Github, ArrowUpRight, ChevronLeft, ChevronRight, Eye } from "lucide-react";
 import { projects } from "@/lib/mock-data";
 import { FlagshipProject } from "./flagship-project";
@@ -33,7 +33,8 @@ const TECH_ICONS: Record<string, string> = {
 };
 
 export function Projects() {
-    const sectionRef = useRef<HTMLElement>(null);
+    const workflowTrigger = useRef<HTMLButtonElement>(null);
+
     const [page, setPage] = useState(0);
     const [selectedN8nProject, setSelectedN8nProject] = useState<{ title: string, path: string } | null>(null);
 
@@ -43,28 +44,10 @@ export function Projects() {
         (page + 1) * ITEMS_PER_PAGE
     );
 
-    useEffect(() => {
-        const section = sectionRef.current;
-        if (!section) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    section.classList.add("scroll-revealed");
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-        );
-
-        observer.observe(section);
-        return () => observer.disconnect();
-    }, []);
 
     return (
         <section
-            ref={sectionRef}
-            className="scroll-reveal mx-auto max-w-7xl px-6 mb-24 min-h-screen flex flex-col justify-center"
+            className="mx-auto max-w-7xl px-6 mb-24 min-h-screen flex flex-col justify-center"
             id="projetos"
         >
             <div className="mt-10">
@@ -84,7 +67,7 @@ export function Projects() {
                     return (
                         <div
                             key={project.title}
-                            className="group relative flex flex-col space-y-4 rounded-xl border border-border/10 bg-card/40 p-5 transition-all duration-300 hover:scale-[1.03] hover:border-primary/50 hover:arch-node-glow hover:bg-card/80"
+                            className="group relative flex flex-col space-y-4 rounded-xl border border-border/10 bg-card/40 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 focus-within:border-primary/50 hover:bg-card/80 focus-within:bg-card/80"
                         >
                             {/* Title + links */}
                             <div className="flex items-start justify-between gap-2">
@@ -97,7 +80,7 @@ export function Projects() {
                                             href={project.github}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="p-1.5 text-muted-foreground/50 transition-colors hover:text-foreground"
+                                            className="p-1.5 text-muted-foreground transition-colors hover:text-foreground"
                                             aria-label={`GitHub - ${project.title}`}
                                         >
                                             <Github className="h-4 w-4 transition-transform group-hover:scale-110" />
@@ -108,7 +91,7 @@ export function Projects() {
                                             href={project.live}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="p-1.5 text-muted-foreground/50 transition-colors hover:text-foreground"
+                                            className="p-1.5 text-muted-foreground transition-colors hover:text-foreground"
                                             aria-label={`Demo - ${project.title}`}
                                         >
                                             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:scale-110" />
@@ -116,8 +99,11 @@ export function Projects() {
                                     )}
                                     {project.n8n_preview && project.n8n_preview_path && (
                                         <button
-                                            onClick={() => setSelectedN8nProject({ title: project.title, path: project.n8n_preview_path as string })}
-                                            className="p-1.5 text-muted-foreground/50 transition-colors hover:text-foreground cursor-pointer"
+                                            onClick={event => {
+                                                workflowTrigger.current = event.currentTarget;
+                                                setSelectedN8nProject({ title: project.title, path: project.n8n_preview_path as string });
+                                            }}
+                                            className="p-1.5 text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
                                             aria-label={`Visualizar Workflow - ${project.title}`}
                                         >
                                             <Eye className="h-4 w-4 transition-transform group-hover:scale-110" />
@@ -157,7 +143,7 @@ export function Projects() {
                                 {project.techs.map((tech) => (
                                     <span
                                         key={tech}
-                                        className="text-xs text-muted-foreground/50 group-hover:text-muted-foreground/80 transition-colors"
+                                        className="text-xs text-muted-foreground transition-colors"
                                     >
                                         {tech}
                                     </span>
@@ -174,7 +160,7 @@ export function Projects() {
                     <button
                         onClick={() => setPage((p) => Math.max(0, p - 1))}
                         disabled={page === 0}
-                        className="p-2 text-muted-foreground/50 transition-colors hover:text-foreground disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer"
+                        className="p-2 text-muted-foreground transition-colors hover:text-foreground disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer"
                         aria-label="Página anterior"
                     >
                         <ChevronLeft className="h-4 w-4" />
@@ -199,7 +185,7 @@ export function Projects() {
                             setPage((p) => Math.min(totalPages - 1, p + 1))
                         }
                         disabled={page === totalPages - 1}
-                        className="p-2 text-muted-foreground/50 transition-colors hover:text-foreground disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer"
+                        className="p-2 text-muted-foreground transition-colors hover:text-foreground disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer"
                         aria-label="Próxima página"
                     >
                         <ChevronRight className="h-4 w-4" />
@@ -208,7 +194,7 @@ export function Projects() {
             )}
 
             <Dialog open={!!selectedN8nProject} onOpenChange={(open) => !open && setSelectedN8nProject(null)}>
-                <DialogContent className="sm:max-w-[95vw] max-w-[90vw] h-[95vh] p-0 flex flex-col overflow-hidden bg-[#fafafa] dark:bg-black">
+                <DialogContent onCloseAutoFocus={event => { event.preventDefault(); workflowTrigger.current?.focus(); }} className="sm:max-w-[95vw] max-w-[90vw] h-[95vh] p-0 flex flex-col overflow-hidden bg-[#fafafa] dark:bg-black">
                     <DialogHeader className="p-4 border-b pb-4 shrink-0 px-6">
                         <DialogTitle className="text-xl">Workflow: {selectedN8nProject?.title}</DialogTitle>
                         <DialogDescription>

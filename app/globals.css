@@ -157,11 +157,7 @@ n8n-demo {
   animation: blink 1s step-end infinite;
 }
 
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-}
+.scroll-reveal { opacity: 1; transform: none; }
 
 .scroll-revealed {
   opacity: 1;
@@ -206,3 +202,13 @@ button:active { transform: translateY(1px); }
   .hero-typing, .hero-pause { display: none; }
   .hero-stable { display: block; }
 }
+.flagship { border: 1px solid var(--border); }
+.spotlight { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(160px circle at var(--spot-x,50%) var(--spot-y,50%), color-mix(in oklch, var(--primary) 7%, transparent), transparent); opacity: 0; transition: opacity 160ms ease-out; }
+@media (hover:hover) and (pointer:fine) { .flagship:hover .spotlight { opacity: 1; } }
+.flagship:focus-within { border-color: var(--primary); }
+@media (prefers-reduced-motion: reduce) { .spotlight { display: none; } }
+
+/* Blue text on dark surfaces needs a lighter action tone. */
+.dark { --primary: oklch(0.7 0.17 264.376); --primary-foreground: oklch(0.141 0.005 285.823); }
+@keyframes reveal-enter { from { transform: translateY(6px); opacity: .9; } to { transform: translateY(0); opacity: 1; } }
+.reveal-enter { animation: reveal-enter 320ms cubic-bezier(.22,1,.36,1); }

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Github } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+
 
 const TECH_STACK = [
     { name: "Python", icon: "/python.svg" },
@@ -15,43 +15,18 @@ const TECH_STACK = [
 ];
 
 export function FlagshipProject() {
-    const sectionRef = useRef<HTMLElement>(null);
 
-    // Track scroll progress of this section
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        // "start end" = top of element hits bottom of viewport
-        // "center center" = center of element hits center of viewport
-        offset: ["start end", "center center"],
-    });
 
-    // Map the scroll progress [0, 1] to a scale [0.85, 1] and opacity [0.4, 1]
-    const scale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
-    const opacity = useTransform(scrollYProgress, [0, 1], [0.4, 1]);
-
-    useEffect(() => {
-        const section = sectionRef.current;
-        if (!section) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    section.classList.add("scroll-revealed");
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-        );
-
-        observer.observe(section);
-        return () => observer.disconnect();
-    }, []);
 
     return (
-        <motion.section
-            ref={sectionRef}
-            style={{ scale, opacity }}
-            className="scroll-reveal relative mb-20 w-full overflow-hidden rounded-2xl"
+        <section
+            onPointerMove={event => {
+                if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const rect = event.currentTarget.getBoundingClientRect();
+                event.currentTarget.style.setProperty('--spot-x', (event.clientX - rect.left) + 'px');
+                event.currentTarget.style.setProperty('--spot-y', (event.clientY - rect.top) + 'px');
+            }}
+            className="flagship relative mb-20 w-full overflow-hidden rounded-2xl"
         >
             {/* Background with gradient + grid pattern */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-chart-3/5" />
@@ -64,15 +39,13 @@ export function FlagshipProject() {
                 }}
             />
 
-            {/* Floating glow orbs */}
-            <div className="absolute top-1/4 left-1/4 h-64 w-64 rounded-full bg-primary/10 blur-[100px] animate-pulse" />
-            <div className="absolute bottom-1/4 right-1/4 h-48 w-48 rounded-full bg-chart-3/10 blur-[80px] animate-pulse [animation-delay:1s]" />
+            <div className="spotlight" aria-hidden="true" />
 
             {/* Content */}
             <div className="relative flex min-h-[70vh] flex-col items-center justify-center px-8 py-20 text-center">
                 {/* Badge */}
                 <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5">
-                    <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                    <span className="h-2 w-2 rounded-full bg-primary" />
                     <span className="text-xs font-medium tracking-wider text-primary uppercase">
                         Projeto em Destaque
                     </span>
@@ -108,7 +81,7 @@ export function FlagshipProject() {
                                     className="h-6 w-6 object-contain"
                                 />
                             </div>
-                            <span className="text-[10px] font-medium text-muted-foreground/60 tracking-wide">
+                            <span className="text-[10px] font-medium text-muted-foreground tracking-wide">
                                 {tech.name}
                             </span>
                         </div>
@@ -116,15 +89,15 @@ export function FlagshipProject() {
                 </div>
 
                 {/* CTAs */}
-                <div className="mt-12 flex items-center gap-4">
+                <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
                     <a
                         href="https://github.com/rickluizms/event-driven-crypto-pipeline"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/cta inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.3)] hover:scale-[1.02]"
+                        className="group/cta inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
                     >
                         Ver Repositório GitHub
-                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-focus-visible/cta:translate-x-0.5" />
                     </a>
 
                     <Link
@@ -135,6 +108,6 @@ export function FlagshipProject() {
                     </Link>
                 </div>
             </div>
-        </motion.section>
+        </section>
     );
 }
