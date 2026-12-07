@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "initial HTML",
+    "pause typing and GPU",
+    "saved theme",
+    "context loss fallback",
+    "no offscreen drawing",
+    "reduced motion",
+    "WebGL unavailable"
+  ],
+  "pageErrors": []
+}

@@ -185,3 +185,24 @@ n8n-demo {
 .arch-node-glow {
   animation: glow-pulse 2s ease-in-out infinite;
 }
+/* Motion stays local; the center of the Hero always has a quiet reading surface. */
+:root { --motion-fast: 160ms; --motion-enter: 320ms; --silk-opacity: .08; }
+.dark { --silk-opacity: .12; }
+:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:active { transform: translateY(1px); }
+.hero-texture { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--silk-opacity); background: repeating-linear-gradient(125deg, var(--background) 0%, var(--muted) 15%, var(--foreground) 23%, var(--muted) 30%, var(--background) 42%); mask-image: linear-gradient(to bottom, #000 65%, transparent), linear-gradient(to right, #000, transparent 38%, transparent 62%, #000); mask-composite: intersect; }
+.hero-texture canvas { opacity: 0; transition: opacity 320ms ease-out; }
+.hero-texture canvas[data-ready="true"] { opacity: 1; }
+.hero-title { min-height: 4.5em; display: grid; align-items: center; overflow-wrap: anywhere; }
+.hero-stable { display: none; }
+.theme-sun, .theme-moon { transition: opacity var(--motion-fast) ease-out; }
+.theme-sun, .dark .theme-moon { opacity: 0; }
+.dark .theme-sun { opacity: 1; }
+@media (min-width: 640px) { .hero-title { min-height: 3.4em; } }
+@media (min-width: 1024px) { .hero-title { min-height: 2.4em; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .hero-typing, .hero-pause { display: none; }
+  .hero-stable { display: block; }
+}

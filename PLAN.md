@@ -117,7 +117,7 @@ A revisão de Silk examinada usa WebGL 2 diretamente e importa apenas React. Fix
 
 - [x] Etapa 1: branch criada a partir de 9fd70db; HEAD remoto conferido. PLAN.md preexistente preservado.
 - [x] Etapa 2: capturas V1 em 360/390/768/1440 nos dois temas, três medições mobile (CPU 4×, latência 150 ms, 200 KB/s) e JS inicial gzip registrados em docs/validation/v1. Build original aprovado; lint original com quatro erros preexistentes (Header e n8n).
-- [ ] Etapa 3: Hero, tema e Silk.
+- [x] Etapa 3: HTML inicial completo, pausa coordenada, tema pré-pintura e Silk assíncrono com limite de 30 fps/DPR 1,5 e fallback. TypeScript/build aprovados. Testes de navegador aprovados: pausa de texto/GPU, persistência de tema, perda de contexto, saída da Hero, movimento reduzido e WebGL indisponível. Capturas e resultados em docs/validation/hero-*.
 - [ ] Etapa 4: projetos, especialidades e reveals.
 - [ ] Etapa 5: validações e Preview Vercel.
 
