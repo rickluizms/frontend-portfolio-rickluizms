@@ -1,0 +1,101 @@
+{
+  "results": [
+    {
+      "width": 360,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false
+    }
+  ],
+  "runs": [
+    {
+      "lcp": 5936,
+      "cls": 0.033538127098008776,
+      "scripts": [
+        "http://localhost:3000/_next/static/chunks/806bdb8e4a6a9b95.js",
+        "http://localhost:3000/_next/static/chunks/3d1cc3a44e29edaf.js",
+        "http://localhost:3000/_next/static/chunks/69be39811437728d.js",
+        "http://localhost:3000/_next/static/chunks/turbopack-c4548c97969241ec.js",
+        "http://localhost:3000/_next/static/chunks/fc2019181a9ee69b.js",
+        "http://localhost:3000/_next/static/chunks/ff1a16fafef87110.js",
+        "http://localhost:3000/_next/static/chunks/61cc43b3d7ad2990.js",
+        "http://localhost:3000/_next/static/chunks/1f22ee620ceef377.js",
+        "http://localhost:3000/_next/static/chunks/fd458734322b1f60.js",
+        "http://localhost:3000/_next/static/chunks/3d8ac6a0d92a0c42.js",
+        "http://localhost:3000/_next/static/chunks/a6dad97d9634a72d.js",
+        "http://localhost:3000/_next/static/chunks/75b31e65f0a4fc66.js"
+      ]
+    },
+    {
+      "lcp": 5332,
+      "cls": 0.05455099624550557,
+      "scripts": [
+        "http://localhost:3000/_next/static/chunks/806bdb8e4a6a9b95.js",
+        "http://localhost:3000/_next/static/chunks/3d1cc3a44e29edaf.js",
+        "http://localhost:3000/_next/static/chunks/69be39811437728d.js",
+        "http://localhost:3000/_next/static/chunks/turbopack-c4548c97969241ec.js",
+        "http://localhost:3000/_next/static/chunks/fc2019181a9ee69b.js",
+        "http://localhost:3000/_next/static/chunks/ff1a16fafef87110.js",
+        "http://localhost:3000/_next/static/chunks/61cc43b3d7ad2990.js",
+        "http://localhost:3000/_next/static/chunks/1f22ee620ceef377.js",
+        "http://localhost:3000/_next/static/chunks/fd458734322b1f60.js",
+        "http://localhost:3000/_next/static/chunks/3d8ac6a0d92a0c42.js",
+        "http://localhost:3000/_next/static/chunks/a6dad97d9634a72d.js",
+        "http://localhost:3000/_next/static/chunks/75b31e65f0a4fc66.js"
+      ]
+    },
+    {
+      "lcp": 5640,
+      "cls": 0.033325672325693036,
+      "scripts": [
+        "http://localhost:3000/_next/static/chunks/806bdb8e4a6a9b95.js",
+        "http://localhost:3000/_next/static/chunks/3d1cc3a44e29edaf.js",
+        "http://localhost:3000/_next/static/chunks/69be39811437728d.js",
+        "http://localhost:3000/_next/static/chunks/turbopack-c4548c97969241ec.js",
+        "http://localhost:3000/_next/static/chunks/fc2019181a9ee69b.js",
+        "http://localhost:3000/_next/static/chunks/ff1a16fafef87110.js",
+        "http://localhost:3000/_next/static/chunks/61cc43b3d7ad2990.js",
+        "http://localhost:3000/_next/static/chunks/1f22ee620ceef377.js",
+        "http://localhost:3000/_next/static/chunks/fd458734322b1f60.js",
+        "http://localhost:3000/_next/static/chunks/3d8ac6a0d92a0c42.js",
+        "http://localhost:3000/_next/static/chunks/a6dad97d9634a72d.js",
+        "http://localhost:3000/_next/static/chunks/75b31e65f0a4fc66.js"
+      ]
+    }
+  ],
+  "initialScriptGzipBytes": 379486
+}
